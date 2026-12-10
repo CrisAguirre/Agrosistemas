@@ -31,9 +31,9 @@ import { SimCardComponent } from './shared/sim-card/sim-card.component';
 import { InfoPanelComponent } from './shared/info-panel/info-panel.component';
 
 // Simulaciones - Bloque 2: Agroecosistemas
-import { Sim6FactoresCultivoComponent } from './components/laboratorio/sim6-factores-cultivo/sim6-factores-cultivo.component';
-import { Sim7EscalasProductivasComponent } from './components/laboratorio/sim7-escalas-productivas/sim7-escalas-productivas.component';
-import { Sim8ResilienciaAgricolaComponent } from './components/laboratorio/sim8-resiliencia-agricola/sim8-resiliencia-agricola.component';
+import { Sim1FactoresCultivoComponent } from './components/laboratorio/sim1-factores-cultivo/sim1-factores-cultivo.component';
+import { Sim2EscalasProductivasComponent } from './components/laboratorio/sim2-escalas-productivas/sim2-escalas-productivas.component';
+import { Sim3ResilienciaAgricolaComponent } from './components/laboratorio/sim3-resiliencia-agricola/sim3-resiliencia-agricola.component';
 
 // Exam
 import { ExamComponent } from './components/laboratorio/exam/exam.component';
@@ -65,9 +65,9 @@ import { ExamComponent } from './components/laboratorio/exam/exam.component';
     InfoPanelComponent,
 
     // Simulaciones - Bloque Agroecosistemas
-    Sim6FactoresCultivoComponent,
-    Sim7EscalasProductivasComponent,
-    Sim8ResilienciaAgricolaComponent,
+    Sim1FactoresCultivoComponent,
+    Sim2EscalasProductivasComponent,
+    Sim3ResilienciaAgricolaComponent,
 
     // Exam
     ExamComponent

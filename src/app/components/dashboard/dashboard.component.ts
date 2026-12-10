@@ -36,33 +36,33 @@ export class DashboardComponent implements OnInit {
       title: 'Actividad 1: Análisis del Sistema',
       subtitle: 'Interacciones bióticas y abióticas en el cultivo',
       duration: '90 min',
-      simulations: 'Sim 6 (Factores del Cultivo)',
+      simulations: 'Sim 1 (Factores del Cultivo)',
       lineamientos: 'Lineamientos 1 y 2: Causalidad y Componentes',
       status: 'locked',
       route: '/laboratorio/factores-cultivo',
-      simId: 6
+      simId: 1
     },
     {
       number: 3,
       title: 'Actividad 2: Síntesis del Sistema',
       subtitle: 'Escalas productivas, balance hídrico y nutrientes',
       duration: '90 min',
-      simulations: 'Sim 7 (Escalas Productivas)',
+      simulations: 'Sim 2 (Escalas Productivas)',
       lineamientos: 'Lineamiento 3: Escalas y Proporciones',
       status: 'locked',
       route: '/laboratorio/escalas-productivas',
-      simId: 7
+      simId: 2
     },
     {
       number: 4,
       title: 'Actividad 3: Implementación y Resiliencia',
       subtitle: 'Toma de decisiones ante crisis climáticas y plagas',
       duration: '120 min',
-      simulations: 'Sim 8 (Resiliencia Agrícola) + Evaluación',
+      simulations: 'Sim 3 (Resiliencia Agrícola) + Evaluación',
       lineamientos: 'Lineamientos 5, 6 y 7: Estabilidad y Totalidad',
       status: 'locked',
       route: '/laboratorio/resiliencia-agricola',
-      simId: 8
+      simId: 3
     }
   ];
 

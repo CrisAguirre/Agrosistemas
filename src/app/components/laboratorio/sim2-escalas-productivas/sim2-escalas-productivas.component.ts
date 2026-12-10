@@ -23,11 +23,11 @@ interface ScaleOutputs {
 }
 
 @Component({
-  selector: 'app-sim7-escalas-productivas',
-  templateUrl: './sim7-escalas-productivas.component.html',
-  styleUrls: ['./sim7-escalas-productivas.component.css']
+  selector: 'app-sim2-escalas-productivas',
+  templateUrl: './sim2-escalas-productivas.component.html',
+  styleUrls: ['./sim2-escalas-productivas.component.css']
 })
-export class Sim7EscalasProductivasComponent implements OnInit, OnDestroy {
+export class Sim2EscalasProductivasComponent implements OnInit, OnDestroy {
 
   vars: ScaleVariables = {
     cropType: 'papa',

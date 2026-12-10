@@ -21,11 +21,11 @@ interface ResilienceOutputs {
 }
 
 @Component({
-  selector: 'app-sim8-resiliencia-agricola',
-  templateUrl: './sim8-resiliencia-agricola.component.html',
-  styleUrls: ['./sim8-resiliencia-agricola.component.css']
+  selector: 'app-sim3-resiliencia-agricola',
+  templateUrl: './sim3-resiliencia-agricola.component.html',
+  styleUrls: ['./sim3-resiliencia-agricola.component.css']
 })
-export class Sim8ResilienciaAgricolaComponent implements OnInit, OnDestroy {
+export class Sim3ResilienciaAgricolaComponent implements OnInit, OnDestroy {
 
   Math = Math; 
 

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   SIMULACIÓN 6: FACTORES DEL CULTIVO — Estilos Ultra-Premium
+   SIMULACIÓN 1: FACTORES DEL CULTIVO — Estilos Ultra-Premium
    ═══════════════════════════════════════════════════════ */
 
 .sim-container {
@@ -20,7 +20,7 @@
   flex: 2;
   position: relative;
   overflow: hidden;
-  background: url('/assets/images/sim-bgs/sim6-cultivo.png') no-repeat center center;
+  background: url('/assets/images/sim-bgs/sim1-cultivo.png') no-repeat center center;
   background-size: cover;
   box-shadow: inset 0 0 120px rgba(0,0,0,0.8);
 }

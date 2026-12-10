@@ -21,11 +21,11 @@ interface CropOutputs {
 }
 
 @Component({
-  selector: 'app-sim6-factores-cultivo',
-  templateUrl: './sim6-factores-cultivo.component.html',
-  styleUrls: ['./sim6-factores-cultivo.component.css']
+  selector: 'app-sim1-factores-cultivo',
+  templateUrl: './sim1-factores-cultivo.component.html',
+  styleUrls: ['./sim1-factores-cultivo.component.css']
 })
-export class Sim6FactoresCultivoComponent implements OnInit, OnDestroy {
+export class Sim1FactoresCultivoComponent implements OnInit, OnDestroy {
 
   vars: CropVariables = {
     temperature: 20,

@@ -4,7 +4,7 @@ Este documento constituye el cuerpo completo, detallado y sinóptico de la inves
 1. Justificación de la Investigación
 La presente investigación surge ante la imperativa necesidad de transformar la enseñanza de las ciencias naturales hacia un modelo de pensamiento sistémico. Los métodos tradicionales han fragmentado el conocimiento en procesos aislados, impidiendo que el estudiante comprenda la complejidad de la realidad planetaria.
 1.1. Conveniencia y Relevancia Social
-El proyecto es conveniente porque ofrece una solución tangible al vacío pedagógico que existe entre la teoría de sistemas y la práctica escolar. Socialmente, beneficia a los estudiantes de básica secundaria en el municipio de Pasto, Nariño, democratizando el acceso a tecnología de punta (Angular, Node.js) en un contexto donde los laboratorios físicos suelen ser insuficientes. Permite que el estudiante se convierta en un experimentador activo de su propio entorno.
+El proyecto es conveniente porque ofrece una solución tangible al vacío pedagógico que existe entre la teoría de sistemas y la práctica escolar. Socialmente, beneficia a los estudiantes de básica secundaria en el municipio de Páez, Cauca, democratizando el acceso a tecnología de punta (Angular, Node.js) en un contexto donde los laboratorios físicos suelen ser insuficientes. Permite que el estudiante se convierta en un experimentador activo de su propio entorno.
 1.2. Implicaciones Prácticas y Valor Teórico
 Prácticamente, el uso de un ecosistema de 8 simulaciones permite observar fenómenos que ocurren en escalas temporales y espaciales imposibles de ver en el aula (evaporación microscópica o cambios climáticos globales). Teóricamente, el proyecto valida el modelo de "andamiaje sistémico": una progresión cognitiva que parte de la identificación de componentes individuales hasta alcanzar la visión de "totalidad" y "resiliencia", fundamentada en los 7 lineamientos del Dr. Eliécer Pineda Ballesteros.
 2. Objetivos de la Investigación
@@ -21,7 +21,7 @@ Backend (Node.js & Express): Configurado bajo una arquitectura de API REST. Node
 Base de Datos (MongoDB): Como gestor NoSQL, MongoDB almacena cada interacción del estudiante como un objeto JSON. Esto incluye no solo respuestas a cuestionarios, sino también los "logs" de cómo el estudiante manipuló las variables (temperatura, radiación, fertilización), proporcionando una fuente de datos rica para el análisis de la tesis.
 Hosting e Infraestructura: Control de versiones en GitHub, despliegue del frontend en Vercel y servicios de backend/DB en Railway, garantizando una disponibilidad del 99.9% durante las sesiones de clase.
 4. Arquitectura de la Plataforma y Acceso de Usuarios
-El diseño UX/UI responde a la realidad técnica de estudiantes de 8° grado en Pasto, eliminando la barrera del correo electrónico: Quiero que la un documento para ver si es entendible
+El diseño UX/UI responde a la realidad técnica de estudiantes de 8° grado en Páez, eliminando la barrera del correo electrónico: Quiero que la un documento para ver si es entendible
 4.1. Registro y Autenticación
 El acceso se realiza mediante un registro obligatorio por una única vez. Los campos requeridos son: Nombre Completo, Edad, Grado, Número de Tarjeta de Identidad (que funciona como ID único de acceso) y un teléfono opcional. El sistema no requiere email, facilitando la inclusión de estudiantes que no gestionan cuentas de correo personal.
 4.2. Sitemap (Navegación por Pestañas)
@@ -72,7 +72,7 @@ Este documento presenta la planificación detallada y definitiva de las primeras
 Identificación General de la Propuesta
 Estrategia: Plataforma de pensamiento sistémico con simuladores de ciclo de agua y agrosistemas - Entorno Virtual de Aprendizaje (EVA).
 Objetivo: Fortalecer el pensamiento sistémico mediante simulaciones interactivas del ciclo del agua.
-Población: Estudiantes de Grado Noveno (9°) - Institución Educativa Jhon F Kennedy.
+Población: Estudiantes de Grado Noveno (9°) - Institución Educativa Gaitana Fenix.
 Contexto: Vegachi - Antioquia, Colombia.
 Area: Ciencias Naturales y Educación Ambiental.
 Sesión 1: El Concepto de Sistema (Introducción)
@@ -167,8 +167,8 @@ Este documento contiene el diligenciamiento formal del formato de secuencia did�
 Identificación General de la Propuesta Pedagógica
 Nombre estrategia: Entorno Virtual de Aprendizaje para el Fortalecimiento del Pensamiento Sistémico (Plataforma de pensamiento sistémico con simuladores de ciclo de agua y agrosistemas - Entorno Virtual de Aprendizaje (EVA).
 Objetivo: Transferir las habilidades de pensamiento sistémico adquiridas en el estudio del ciclo del agua a la comprensión de sistemas productivos locales (agroecosistemas), evaluando el impacto final mediante un postest.
-Institución educativa (IE): Institución Educativa de Pasto (Por definir).
-Ubicación IE: Municipio: Pasto | Departamento: Nariño.
+Institución educativa (IE): Institución Educativa de Páez (Por definir).
+Ubicación IE: Municipio: Páez | Departamento: Cauca.
 Grado de estudio: Octavo (8°) de Secundaria.
 Area de conocimiento: Ciencias Naturales y Educación Ambiental.
 Objeto de estudio o tema 2: Agroecosistemas (Cultivos Regionales).

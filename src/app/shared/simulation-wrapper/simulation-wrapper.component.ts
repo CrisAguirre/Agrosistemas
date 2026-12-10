@@ -12,7 +12,7 @@ import { forkJoin } from 'rxjs';
 export class SimulationWrapperComponent implements OnInit {
   @Input() simTitle: string = '';
   @Input() simDescription: string = '';
-  @Input() simNumber: number = 0; // 6: Factores Cultivo, 7: Escalas Productivas, 8: Resiliencia Agrícola
+  @Input() simNumber: number = 0; // 1: Factores Cultivo, 2: Escalas Productivas, 3: Resiliencia Agrícola
   @Input() lineamientos: string = '';
   @Input() bloque: 'agua' | 'agro' | 'intro' = 'agro';
   @Input() hasApropiacion: boolean = false;
@@ -57,15 +57,15 @@ export class SimulationWrapperComponent implements OnInit {
       const hasExam = (name: string) => exams.some(e => e.examName === name);
 
       // Lógica Secuencial de Bloqueo de Evaluación en Agrosistemas:
-      if (this.simNumber === 6) {
+      if (this.simNumber === 1) {
         // Actividad 1 (Factores del Cultivo) -> Requiere Sesión Introductoria (Intro)
         if (!introCompleted) this.evalLocked = true;
       }
-      else if (this.simNumber === 7) {
+      else if (this.simNumber === 2) {
         // Actividad 2 (Escalas Productivas) -> Requiere Evaluación de Factores del Cultivo
         if (!hasExam('factores-cultivo')) this.evalLocked = true;
       }
-      else if (this.simNumber === 8) {
+      else if (this.simNumber === 3) {
         // Actividad 3 (Resiliencia Agrícola) -> Requiere Evaluación de Escalas Productivas
         if (!hasExam('escalas-productivas')) this.evalLocked = true;
       }

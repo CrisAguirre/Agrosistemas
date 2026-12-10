@@ -13,9 +13,9 @@ import { Sim0IntroduccionComponent } from './components/laboratorio/sim0-introdu
 import { RecursosComponent } from './components/recursos/recursos.component';
 
 // Simulaciones - Bloque 2: Agroecosistemas
-import { Sim6FactoresCultivoComponent } from './components/laboratorio/sim6-factores-cultivo/sim6-factores-cultivo.component';
-import { Sim7EscalasProductivasComponent } from './components/laboratorio/sim7-escalas-productivas/sim7-escalas-productivas.component';
-import { Sim8ResilienciaAgricolaComponent } from './components/laboratorio/sim8-resiliencia-agricola/sim8-resiliencia-agricola.component';
+import { Sim1FactoresCultivoComponent } from './components/laboratorio/sim1-factores-cultivo/sim1-factores-cultivo.component';
+import { Sim2EscalasProductivasComponent } from './components/laboratorio/sim2-escalas-productivas/sim2-escalas-productivas.component';
+import { Sim3ResilienciaAgricolaComponent } from './components/laboratorio/sim3-resiliencia-agricola/sim3-resiliencia-agricola.component';
 
 import { ExamComponent } from './components/laboratorio/exam/exam.component';
 import { AuthGuard } from './guards/auth.guard';
@@ -38,9 +38,9 @@ const routes: Routes = [
         children: [
           { path: '', component: LaboratorioHubComponent },
           { path: 'introduccion', component: Sim0IntroduccionComponent },
-          { path: 'factores-cultivo', component: Sim6FactoresCultivoComponent },
-          { path: 'escalas-productivas', component: Sim7EscalasProductivasComponent },
-          { path: 'resiliencia-agricola', component: Sim8ResilienciaAgricolaComponent },
+          { path: 'factores-cultivo', component: Sim1FactoresCultivoComponent },
+          { path: 'escalas-productivas', component: Sim2EscalasProductivasComponent },
+          { path: 'resiliencia-agricola', component: Sim3ResilienciaAgricolaComponent },
           { path: ':id/evaluacion', component: ExamComponent },
         ]
       },

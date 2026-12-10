@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   SIMULACIÓN 8: RESILIENCIA AGRÍCOLA — Estilos Ultra-Premium
+   SIMULACIÓN 3: RESILIENCIA AGRÍCOLA — Estilos Ultra-Premium
    ═══════════════════════════════════════════════════════ */
 
 .sim-container {
@@ -20,7 +20,7 @@
   flex: 2;
   position: relative;
   overflow: hidden;
-  background: url('/assets/images/sim-bgs/sim8-resiliencia.png') no-repeat center center;
+  background: url('/assets/images/sim-bgs/sim3-resiliencia.png') no-repeat center center;
   background-size: cover;
   box-shadow: inset 0 0 120px rgba(0,0,0,0.8);
 }

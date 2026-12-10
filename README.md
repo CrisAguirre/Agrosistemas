@@ -11,9 +11,9 @@ Plataforma educativa para el fortalecimiento del pensamiento sistémico en estud
 1. **Bloque 0: Introducción al Pensamiento Sistémico** (`/laboratorio/introduccion`):
    - Momento de Inicio: conceptos fundamentales, ejemplos analógicos cotidianos, proyección de video y lluvia de ideas.
 2. **Bloque 2: Agroecosistemas**:
-   - **Actividad 1 — Análisis del Sistema:** Simulación 6: Factores del Cultivo (`/laboratorio/factores-cultivo`).
-   - **Actividad 2 — Síntesis del Sistema:** Simulación 7: Escalas Productivas (`/laboratorio/escalas-productivas`).
-   - **Actividad 3 — Implementación y Estabilidad:** Simulación 8: Resiliencia Agrícola (`/laboratorio/resiliencia-agricola`).
+   - **Actividad 1 — Análisis del Sistema:** Simulación 1: Factores del Cultivo (`/laboratorio/factores-cultivo`).
+   - **Actividad 2 — Síntesis del Sistema:** Simulación 2: Escalas Productivas (`/laboratorio/escalas-productivas`).
+   - **Actividad 3 — Implementación y Estabilidad:** Simulación 3: Resiliencia Agrícola (`/laboratorio/resiliencia-agricola`).
 
 *Nota: El Bloque 1 (Ciclo del Agua: evaporación, condensación, precipitación, infiltración y ciclo consolidado) ha sido omitido según la especificación pedagógica.*
 
