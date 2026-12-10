@@ -60,13 +60,14 @@
                    background: linear-gradient(#5a8a30, #3a2010); border-radius: 5px; transform: translateX(-50%);"></div>
 
               <!-- Procedural Leaves -->
-              <div class="leaf" *ngFor="let l of leafParticles"
+              <div class="leaf" *ngFor="let l of leafParticles; trackBy: trackLeaf"
                 [style.left.px]="l.x"
                 [style.bottom.px]="l.y"
                 [style.width.px]="l.size"
                 [style.height.px]="l.size * 0.4"
                 [style.transform]="'rotate(' + l.rot + 'deg)'"
                 [style.opacity]="l.opacity">
+                <span class="leaf-blade" [style.animationDelay]="l.delay + 's'"></span>
               </div>
             </div>
           </div>
@@ -75,7 +76,7 @@
           <div class="soil-overlay"></div>
 
           <!-- Pest Icons -->
-          <div class="pest-icon" *ngFor="let p of pestIcons"
+          <div class="pest-icon" *ngFor="let p of pestIcons; trackBy: trackPest"
             [style.left]="p.left"
             [style.top]="p.top"
             [style.animationDelay]="p.delay">

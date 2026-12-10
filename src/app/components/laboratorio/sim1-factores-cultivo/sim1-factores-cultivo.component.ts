@@ -146,6 +146,7 @@ export class Sim1FactoresCultivoComponent implements OnInit, OnDestroy {
   }
 
   private physicsTick() {
+    if (document.hidden) return;
     const { temperature, waterAvailability, nutrients, pestPressure } = this.vars;
 
     const thermalStress = temperature < 15 ? Math.min(1, (15 - temperature) / 10) : 
@@ -189,25 +190,36 @@ export class Sim1FactoresCultivoComponent implements OnInit, OnDestroy {
 
   private updateVisuals() {
     this.plantHeight = 50 + (this.stockBiomass / 10) * 200;
-    
-    // Regenerate procedural leaves if biomass changes significantly
-    if (this.leafParticles.length < this.stockBiomass * 10) {
+
+    // Hojas: crecen de forma estable y se podan si la biomasa disminuye
+    const targetLeaves = Math.max(1, Math.round(this.stockBiomass * 10));
+    while (this.leafParticles.length < targetLeaves) {
       this.leafParticles.push({
         x: (Math.random() - 0.5) * 120,
         y: Math.random() * this.plantHeight,
         size: 20 + Math.random() * 30,
         rot: Math.random() * 360,
-        opacity: 0.8 + Math.random() * 0.2
+        opacity: 0.8 + Math.random() * 0.2,
+        delay: Math.random() * 4
       });
     }
+    if (this.leafParticles.length > targetLeaves) {
+      this.leafParticles.length = targetLeaves;
+    }
 
+    // Plagas: solo se reconstruyen cuando cambia la cantidad (evita parpadeo)
     const pestCount = Math.floor(this.vars.pestPressure / 20);
-    this.pestIcons = Array(Math.max(0, pestCount)).fill(0).map(() => ({
-      left: 20 + Math.random() * 60 + '%',
-      top: 30 + Math.random() * 50 + '%',
-      delay: Math.random() * 3 + 's'
-    }));
+    if (pestCount !== this.pestIcons.length) {
+      this.pestIcons = Array(Math.max(0, pestCount)).fill(0).map(() => ({
+        left: 20 + Math.random() * 60 + '%',
+        top: 30 + Math.random() * 50 + '%',
+        delay: Math.random() * 3 + 's'
+      }));
+    }
   }
+
+  trackLeaf(index: number): number { return index; }
+  trackPest(index: number): number { return index; }
 
   getHealthBarColor(): string {
     const h = this.outputs.cropHealth;

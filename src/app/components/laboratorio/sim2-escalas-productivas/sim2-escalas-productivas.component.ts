@@ -157,6 +157,7 @@ export class Sim2EscalasProductivasComponent implements OnInit, OnDestroy {
   onIrrigChange(method: string) { this.vars.irrigationMethod = method; }
 
   private physicsTick() {
+    if (document.hidden) return;
     const { cropType, productionScale, irrigationMethod, fertilization } = this.vars;
     const crop = this.cropProps[cropType];
     const irrigEff = this.irrigEfficiency[irrigationMethod] / 100;

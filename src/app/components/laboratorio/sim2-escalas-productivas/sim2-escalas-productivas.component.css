@@ -185,6 +185,46 @@
 }
 
 /* ───── RESPONSIVE ───── */
+/* ───── Animaciones sutiles (GPU) ───── */
+.grid-overlay {
+  animation: gridDrift 14s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 40px 40px; }
+}
+
+.scale-icon-container {
+  animation: floatIcon 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+
+.scale-highlight {
+  animation: softIn 0.7s ease-out both;
+}
+
+@keyframes softIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.footprint-overlay {
+  animation: footprintPulse 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes footprintPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+
 @media (max-width: 900px) {
   .sim-main { flex-direction: column; }
   .sim-controls { min-width: 100%; border-left: none; }

@@ -210,6 +210,29 @@
   margin-bottom: 40px;
 }
 
+.sim-item {
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.sim-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(125, 211, 252, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.sim-stack-intro .sim-item {
+  animation: softRise 0.6s ease-out backwards;
+}
+
+.sim-stack-intro .sim-item:nth-child(2) { animation-delay: 0.12s; }
+.sim-stack-intro .sim-item:nth-child(3) { animation-delay: 0.24s; }
+.sim-stack-intro .sim-item:nth-child(4) { animation-delay: 0.36s; }
+
+@keyframes softRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 .sim-item.full-width {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);

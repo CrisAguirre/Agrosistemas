@@ -62,6 +62,17 @@ export class Sim3ResilienciaAgricolaComponent implements OnInit, OnDestroy {
   private stockDamage = 0;
   private dayCount = 0;
 
+  readonly pestSwarm = [
+    { left: '12%', top: '16%', delay: 0 },
+    { left: '30%', top: '34%', delay: 0.4 },
+    { left: '48%', top: '22%', delay: 0.8 },
+    { left: '66%', top: '44%', delay: 1.2 },
+    { left: '82%', top: '18%', delay: 1.6 },
+    { left: '22%', top: '52%', delay: 2.0 },
+    { left: '58%', top: '56%', delay: 2.4 },
+    { left: '88%', top: '52%', delay: 2.8 }
+  ];
+
   @HostListener('window:mousedown')
   @HostListener('window:keydown')
   unlockAudio() {
@@ -159,6 +170,7 @@ export class Sim3ResilienciaAgricolaComponent implements OnInit, OnDestroy {
   }
 
   private physicsTick() {
+    if (document.hidden) return;
     const { crisisType, crisisSeverity, intervention, interventionIntensity } = this.vars;
     this.dayCount++;
 
@@ -196,6 +208,8 @@ export class Sim3ResilienciaAgricolaComponent implements OnInit, OnDestroy {
     const h = this.outputs.systemHealth;
     return h > 70 ? '#44cc66' : h > 30 ? '#ccaa22' : '#cc4444';
   }
+
+  trackPest(index: number): number { return index; }
 
   getCrisisLabel(type: string): string {
     const map: Record<string, string> = { sequia: '☀️ Sequía', plaga: '🐛 Plaga', inundacion: '🌊 Inundación', helada: '❄️ Helada' };
