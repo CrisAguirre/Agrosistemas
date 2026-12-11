@@ -34,8 +34,14 @@
     </a>
   </div>
 
-  <button class="btn-logout" (click)="logout()">
-    <span class="logout-icon">🚪</span>
-    <span class="logout-text">Salir</span>
-  </button>
+  <div class="nav-right">
+    <div class="nav-user" *ngIf="getDisplayName()">
+      <span class="user-avatar">👤</span>
+      <span class="user-name" [title]="getDisplayName()">{{ getDisplayName() }}</span>
+    </div>
+    <button class="btn-logout" (click)="logout()">
+      <span class="logout-icon">🚪</span>
+      <span class="logout-text">Salir</span>
+    </button>
+  </div>
 </nav>

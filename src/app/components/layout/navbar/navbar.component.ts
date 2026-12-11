@@ -19,6 +19,17 @@ export class NavbarComponent {
     return role === 'estudiante' || role === 'administrador';
   }
 
+  getDisplayName(): string | null {
+    const user = this.authService.currentUserValue;
+    if (!user) {
+      return null;
+    }
+    if (user.role === 'administrador') {
+      return 'Administrador';
+    }
+    return user.name || user.username || null;
+  }
+
   getResultadosLabel(): string {
     const role = this.authService.getRole();
     return role === 'estudiante' ? 'Mis Resultados' : 'Resultados';

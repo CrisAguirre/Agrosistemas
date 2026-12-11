@@ -117,6 +117,39 @@
   font-size: 1rem;
 }
 
+/* Usuario en sesión */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 240px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 200, 255, 0.08);
+  border: 1px solid rgba(0, 200, 255, 0.18);
+}
+
+.user-avatar {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.user-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Responsive Mobile */
 @media (max-width: 768px) {
   .eva-navbar {
@@ -129,9 +162,27 @@
     gap: 6px;
     order: 1;
   }
-  
-  .btn-logout {
+
+  .nav-right {
     order: 2;
+    gap: 8px;
+  }
+
+  .nav-user {
+    max-width: 120px;
+    padding: 4px 9px;
+    gap: 5px;
+  }
+
+  .user-name {
+    font-size: 0.72rem;
+  }
+
+  .user-avatar {
+    font-size: 0.85rem;
+  }
+
+  .btn-logout {
     padding: 6px 10px;
   }
 
