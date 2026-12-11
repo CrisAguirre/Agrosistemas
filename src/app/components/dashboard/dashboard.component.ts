@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ProgressService } from '../../services/progress.service';
-import { AuthService } from '../../services/auth.service';
 
 interface Session {
   number: number;
@@ -39,7 +38,7 @@ export class DashboardComponent implements OnInit {
       duration: '90 min',
       simulations: 'Sim 1 (Factores del Cultivo)',
       lineamientos: 'Lineamientos 1 y 2: Causalidad y Componentes',
-      status: 'locked',
+      status: 'available',
       route: '/laboratorio/factores-cultivo',
       simId: 1
     },
@@ -50,7 +49,7 @@ export class DashboardComponent implements OnInit {
       duration: '90 min',
       simulations: 'Sim 2 (Escalas Productivas)',
       lineamientos: 'Lineamiento 3: Escalas y Proporciones',
-      status: 'locked',
+      status: 'available',
       route: '/laboratorio/escalas-productivas',
       simId: 2
     },
@@ -61,7 +60,7 @@ export class DashboardComponent implements OnInit {
       duration: '120 min',
       simulations: 'Sim 3 (Resiliencia Agrícola) + Evaluación',
       lineamientos: 'Lineamientos 5, 6 y 7: Estabilidad y Totalidad',
-      status: 'locked',
+      status: 'available',
       route: '/laboratorio/resiliencia-agricola',
       simId: 3
     }
@@ -71,48 +70,33 @@ export class DashboardComponent implements OnInit {
   totalSessions = 4;
 
   constructor(
-    private progressService: ProgressService,
-    private authService: AuthService
+    private progressService: ProgressService
   ) {}
 
   ngOnInit(): void {
-    if (this.authService.getRole() === 'administrador') {
-      this.sessions = this.sessions.map(session => ({ ...session, status: 'available' }));
-    }
+    // Todas las secuencias están desbloqueadas para todos los usuarios.
+    this.sessions = this.sessions.map(session => ({ ...session, status: 'available' }));
     this.loadProgress();
   }
 
   loadProgress(): void {
-    // El administrador tiene acceso libre a todas las secuencias didácticas.
-    const isAdmin = this.authService.getRole() === 'administrador';
-
     this.progressService.getProgress().subscribe({
       next: (progress) => {
         const completed = progress.completedSimulations || [];
-        let currentId = progress.currentSimulationId || 1;
-        if (currentId === 0) currentId = 1;
 
         this.sessions = this.sessions.map(session => {
           if (completed.includes(session.number)) {
             return { ...session, status: 'completed' };
-          } else if (isAdmin) {
-            return { ...session, status: 'available' };
-          } else if (session.number === currentId) {
-            return { ...session, status: 'available' };
-          } else if (session.number < currentId) {
-            return { ...session, status: 'completed' };
-          } else {
-            return { ...session, status: 'locked' };
           }
+          // Sin bloqueo secuencial: todas las secuencias quedan disponibles.
+          return { ...session, status: 'available' };
         });
 
         this.completedCount = this.sessions.filter(s => s.status === 'completed').length;
       },
       error: (err) => {
         console.error('Error loading progress:', err);
-        if (isAdmin) {
-          this.sessions = this.sessions.map(session => ({ ...session, status: 'available' }));
-        }
+        this.sessions = this.sessions.map(session => ({ ...session, status: 'available' }));
       }
     });
   }

@@ -1,9 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ProgressService } from '../../services/progress.service';
 import { EvidenciaService } from '../../services/evidencia.service';
-import { ExamService } from '../../services/exam.service';
-import { AuthService } from '../../services/auth.service';
-import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-simulation-wrapper',
@@ -28,10 +24,7 @@ export class SimulationWrapperComponent implements OnInit {
   saveMessage: string = '';
 
   constructor(
-    private progressService: ProgressService,
-    private evidenciaService: EvidenciaService,
-    private examService: ExamService,
-    private authService: AuthService
+    private evidenciaService: EvidenciaService
   ) {}
 
   ngOnInit() {
@@ -47,38 +40,8 @@ export class SimulationWrapperComponent implements OnInit {
   }
 
   checkPrerequisites() {
-    // El administrador no tiene restricciones de secuencia.
-    if (this.authService.getRole() === 'administrador') {
-      this.evalLocked = false;
-      return;
-    }
-
-    // Obtenemos evidencias y exámenes del usuario
-    forkJoin({
-      evidencias: this.evidenciaService.getEvidencias(),
-      exams: this.examService.getUserExams()
-    }).subscribe(({ evidencias, exams }) => {
-      
-      const introCompleted = 
-        evidencias.some(e => e.titulo.includes('Lluvia de Ideas')) && 
-        evidencias.some(e => e.titulo.includes('Síntesis Final'));
-
-      const hasExam = (name: string) => exams.some(e => e.examName === name);
-
-      // Lógica Secuencial de Bloqueo de Evaluación en Agrosistemas:
-      if (this.simNumber === 1) {
-        // Actividad 1 (Factores del Cultivo) -> Requiere Secuencia Introductoria (Intro)
-        if (!introCompleted) this.evalLocked = true;
-      }
-      else if (this.simNumber === 2) {
-        // Actividad 2 (Escalas Productivas) -> Requiere Evaluación de Factores del Cultivo
-        if (!hasExam('factores-cultivo')) this.evalLocked = true;
-      }
-      else if (this.simNumber === 3) {
-        // Actividad 3 (Resiliencia Agrícola) -> Requiere Evaluación de Escalas Productivas
-        if (!hasExam('escalas-productivas')) this.evalLocked = true;
-      }
-    });
+    // Todas las secuencias y evaluaciones están desbloqueadas para todos los usuarios.
+    this.evalLocked = false;
   }
 
   setTab(tab: 'apropiacion' | 'actividad' | 'simulador' | 'evaluacion') {
