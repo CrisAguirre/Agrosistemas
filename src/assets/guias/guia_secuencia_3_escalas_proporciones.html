@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Guía de Actividades - Secuencia Didáctica 3</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 11pt;
+      color: #1a1a2e;
+      line-height: 1.5;
+      padding: 20mm 18mm;
+    }
+
+    @media print {
+      body {
+        padding: 15mm;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+
+      .no-break {
+        page-break-inside: avoid;
+      }
+    }
+
+    h1 {
+      font-size: 20pt;
+      color: #0f3460;
+      text-align: center;
+      margin-bottom: 4px;
+      border-bottom: 3px solid #0f3460;
+      padding-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 10pt;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 15pt;
+      color: #e94560;
+      margin: 18px 0 6px;
+      padding: 6px 10px;
+      background: #fef0f2;
+      border-left: 4px solid #e94560;
+    }
+
+    h3 {
+      font-size: 12pt;
+      color: #0f3460;
+      margin: 12px 0 6px;
+    }
+
+    h4 {
+      font-size: 11pt;
+      color: #16213e;
+      margin: 8px 0 4px;
+    }
+
+    p {
+      margin: 4px 0;
+    }
+
+    .info-box {
+      background: #e8f4fd;
+      border: 1px solid #b3d9f2;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    .formula-box {
+      background: #f5f0ff;
+      border: 1px solid #d4c5f9;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 8px 0;
+      font-family: 'Courier New', monospace;
+    }
+
+    .formula {
+      font-weight: bold;
+      font-size: 11pt;
+      margin: 4px 0;
+    }
+
+    .formula-desc {
+      font-size: 9pt;
+      color: #555;
+      margin-left: 10px;
+    }
+
+    .step-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 6px 0;
+      padding: 8px;
+      background: #f8f9fa;
+      border-radius: 6px;
+      border-left: 3px solid #0f3460;
+    }
+
+    .step-num {
+      background: #0f3460;
+      color: white;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 10pt;
+      flex-shrink: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 10pt;
+    }
+
+    th {
+      background: #0f3460;
+      color: white;
+      padding: 6px 8px;
+      text-align: left;
+      font-size: 9pt;
+    }
+
+    td {
+      border: 1px solid #ccc;
+      padding: 6px 8px;
+    }
+
+    .write-line {
+      border-bottom: 1px solid #999;
+      min-height: 22px;
+      display: block;
+      margin: 3px 0;
+    }
+
+    .write-area {
+      border: 1px solid #999;
+      min-height: 60px;
+      border-radius: 4px;
+      margin: 6px 0;
+      padding: 4px;
+    }
+
+    .write-area-lg {
+      min-height: 100px;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      font-size: 9pt;
+      border: 1px solid #ccc;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    .header-bar div {
+      flex: 1;
+    }
+
+    .icon {
+      margin-right: 4px;
+    }
+
+    .objectives {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    .warning {
+      background: #fce4ec;
+      border: 1px solid #ef9a9a;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 8px 0;
+      font-size: 9pt;
+    }
+
+    ul {
+      margin: 4px 0 4px 20px;
+    }
+
+    li {
+      margin: 2px 0;
+    }
+
+    .footer-print {
+      text-align: center;
+      font-size: 8pt;
+      color: #999;
+      margin-top: 20px;
+      border-top: 1px solid #eee;
+      padding-top: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Guía de Actividades — Secuencia Didáctica 3</h1>
+  <p class="subtitle">Representación de escalas, proporciones y cantidades<br>
+    Grado 6º · Institución Educativa Gaitana Fxiw · Ciencias Naturales</p>
+
+  <div class="header-bar">
+    <div><strong>Nombre:</strong> <span class="write-line"></span></div>
+    <div><strong>Fecha:</strong> <span class="write-line"></span></div>
+    <div><strong>Grado:</strong> 6º</div>
+  </div>
+
+  <div class="objectives">
+    <h3>🎯 Objetivos de aprendizaje</h3>
+    <ul>
+      <li>Representar una misma necesidad de riego en escalas de 1 m², 100 m² y 10 000 m².</li>
+      <li>Aplicar proporciones para calcular el volumen de agua requerido.</li>
+      <li>Comparar métodos de riego y explicar por qué el rendimiento no crece de forma proporcional al área.</li>
+    </ul>
+  </div>
+
+  <div class="formula-box">
+    <p class="formula">V<sub>agua</sub> = (ETc × Área) ÷ Eficiencia del riego</p>
+    <p class="formula-desc">ETc: necesidad del cultivo (m³/ha) · Área en hectáreas (10 000 m² = 1 ha) ·
+      Eficiencia: goteo 90 %, aspersión 75 %, gravedad 50 %.</p>
+  </div>
+
+  <h2>1. Del metro cuadrado a la hectárea</h2>
+  <p>Completa la tabla para el cultivo de papa. Usa la fórmula y muestra el procedimiento en tu cuaderno.</p>
+  <table>
+    <thead>
+      <tr><th>Escala</th><th>Área (ha)</th><th>Agua con goteo (m³)</th><th>Agua con gravedad (m³)</th><th>Ahorro</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Maceta</td><td>0,0001</td><td></td><td></td><td></td></tr>
+      <tr><td>Huerta escolar</td><td>0,01</td><td></td><td></td><td></td></tr>
+      <tr><td>Parcela</td><td>1</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Proporciones y cantidades</h2>
+  <p class="step-box"><span class="step-num">1</span>
+    <span>Si 1 m² de papa necesita 56 litros con goteo, ¿cuántos litros necesitan 100 m² y 10 000 m²?</span></p>
+  <div class="write-area"></div>
+
+  <p class="step-box"><span class="step-num">2</span>
+    <span>Si se pasa de gravedad a goteo en una hectárea de café, ¿cuántos metros cúbicos se ahorran?</span></p>
+  <div class="write-area"></div>
+
+  <h2>3. Rendimiento, costos e ingreso</h2>
+  <div class="info-box">
+    <strong>Sim 2 · Escalas Productivas.</strong> Variables: cultivo (papa, café, maíz), escala (1–10 000 m²),
+    fertilización (0–200 kg/ha) y método de riego. Observa eficiencia del agua, costo de agua, costo de fertilizante,
+    ingreso estimado y margen de ganancia.
+  </div>
+  <table>
+    <thead>
+      <tr><th>Experimento</th><th>Rendimiento</th><th>Agua requerida</th><th>Margen de ganancia</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Papa · 1 m² · goteo</td><td></td><td></td><td></td></tr>
+      <tr><td>Papa · 1 ha · goteo</td><td></td><td></td><td></td></tr>
+      <tr><td>Papa · 1 ha · gravedad</td><td></td><td></td><td></td></tr>
+      <tr><td>Café · 1 ha · goteo</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Análisis de la escala</h2>
+  <p>Responde:</p>
+  <p class="step-box"><span class="step-num">A</span><span>¿Duplicar el área duplica exactamente la ganancia? ¿Por qué?</span></p>
+  <div class="write-area"></div>
+  <p class="step-box"><span class="step-num">B</span><span>¿Qué método de riego usa menos agua para producir la misma cantidad? Justifica con datos.</span></p>
+  <div class="write-area"></div>
+  <p class="step-box"><span class="step-num">C</span><span>¿Qué relación encuentras entre fertilización y rendimiento? ¿Crece siempre igual?</span></p>
+  <div class="write-area"></div>
+
+  <h2>5. Conclusión</h2>
+  <p>Explica con un ejemplo por qué las cantidades deben analizarse según la escala y no solo según el área.</p>
+  <div class="write-area write-area-lg"></div>
+
+  <div class="footer-print">Plataforma Agrosistemas · Secuencia Didáctica 3 · Guía de Actividades | Uso imprimible</div>
+</body>
+
+</html>

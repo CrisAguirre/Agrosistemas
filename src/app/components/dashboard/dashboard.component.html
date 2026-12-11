@@ -1,14 +1,14 @@
 <div class="dashboard-page">
   <div class="dash-header">
-    <h1 class="dash-title">Mis Sesiones</h1>
-    <p class="dash-subtitle">Tu progreso en la secuencia didáctica de pensamiento sistémico</p>
+    <h1 class="dash-title">Mis Secuencias Didácticas</h1>
+    <p class="dash-subtitle">Tu progreso en las secuencias didácticas de pensamiento sistémico</p>
 
     <!-- Progress Bar -->
     <div class="progress-container">
       <div class="progress-bar">
         <div class="progress-fill" [style.width.%]="progressPercent"></div>
       </div>
-      <span class="progress-text">{{ completedCount }} de {{ totalSessions }} sesiones completadas</span>
+      <span class="progress-text">{{ completedCount }} de {{ totalSessions }} secuencias didácticas completadas</span>
     </div>
   </div>
 
@@ -34,7 +34,7 @@
       <!-- Card Content -->
       <div class="session-content" [routerLink]="session.status !== 'locked' ? [session.route] : null" [queryParams]="session.status !== 'locked' ? { highlight: session.simId } : null">
         <div class="session-top">
-          <span class="session-number">Sesión {{ session.number }}</span>
+          <span class="session-number">Secuencia Didáctica {{ session.number }}</span>
           <span class="session-status">{{ getStatusLabel(session.status) }}</span>
         </div>
         
@@ -48,7 +48,7 @@
         </div>
 
         <div class="session-action" *ngIf="session.status === 'available'">
-          <button class="btn-start" [routerLink]="[session.route]" [queryParams]="{ highlight: session.simId }">Comenzar Sesión →</button>
+          <button class="btn-start" [routerLink]="[session.route]" [queryParams]="{ highlight: session.simId }">Comenzar Secuencia →</button>
         </div>
       </div>
     </div>

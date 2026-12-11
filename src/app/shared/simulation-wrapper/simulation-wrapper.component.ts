@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ProgressService } from '../../services/progress.service';
 import { EvidenciaService } from '../../services/evidencia.service';
 import { ExamService } from '../../services/exam.service';
+import { AuthService } from '../../services/auth.service';
 import { forkJoin } from 'rxjs';
 
 @Component({
@@ -11,6 +12,7 @@ import { forkJoin } from 'rxjs';
 })
 export class SimulationWrapperComponent implements OnInit {
   @Input() simTitle: string = '';
+  @Input() sequenceTitle: string = '';
   @Input() simDescription: string = '';
   @Input() simNumber: number = 0; // 1: Factores Cultivo, 2: Escalas Productivas, 3: Resiliencia Agrícola
   @Input() lineamientos: string = '';
@@ -28,7 +30,8 @@ export class SimulationWrapperComponent implements OnInit {
   constructor(
     private progressService: ProgressService,
     private evidenciaService: EvidenciaService,
-    private examService: ExamService
+    private examService: ExamService,
+    private authService: AuthService
   ) {}
 
   ngOnInit() {
@@ -44,6 +47,12 @@ export class SimulationWrapperComponent implements OnInit {
   }
 
   checkPrerequisites() {
+    // El administrador no tiene restricciones de secuencia.
+    if (this.authService.getRole() === 'administrador') {
+      this.evalLocked = false;
+      return;
+    }
+
     // Obtenemos evidencias y exámenes del usuario
     forkJoin({
       evidencias: this.evidenciaService.getEvidencias(),
@@ -58,7 +67,7 @@ export class SimulationWrapperComponent implements OnInit {
 
       // Lógica Secuencial de Bloqueo de Evaluación en Agrosistemas:
       if (this.simNumber === 1) {
-        // Actividad 1 (Factores del Cultivo) -> Requiere Sesión Introductoria (Intro)
+        // Actividad 1 (Factores del Cultivo) -> Requiere Secuencia Introductoria (Intro)
         if (!introCompleted) this.evalLocked = true;
       }
       else if (this.simNumber === 2) {
@@ -74,7 +83,7 @@ export class SimulationWrapperComponent implements OnInit {
 
   setTab(tab: 'apropiacion' | 'actividad' | 'simulador' | 'evaluacion') {
     if (tab === 'evaluacion' && this.evalLocked) {
-      alert('🔒 Esta evaluación está bloqueada. Debes completar las actividades y evaluaciones de las sesiones anteriores para desbloquearla.');
+      alert('🔒 Esta evaluación está bloqueada. Debes completar las actividades y evaluaciones de las secuencias didácticas anteriores para desbloquearla.');
       return;
     }
     this.activeTab = tab;

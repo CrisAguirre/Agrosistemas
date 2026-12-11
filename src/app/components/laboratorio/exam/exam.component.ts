@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ExamService, Question, ExamData } from '../../../services/exam.service';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-exam',
@@ -29,7 +30,8 @@ export class ExamComponent implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private examService: ExamService
+    private examService: ExamService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -59,7 +61,8 @@ export class ExamComponent implements OnInit, OnDestroy {
     this.examService.getUserExams().subscribe({
       next: (exams: any[]) => {
         const attempts = exams.filter((e: any) => e.examName === this.examName).length;
-        if (attempts >= 2) {
+        const isAdmin = this.authService.getRole() === 'administrador';
+        if (attempts >= 2 && !isAdmin) {
           this.state = 'error';
           this.errorMessage = 'Has alcanzado el límite máximo de 2 intentos para esta evaluación.';
         } else {

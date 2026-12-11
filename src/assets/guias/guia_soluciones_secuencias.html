@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Solucionario Docente - Secuencias Didácticas 1 a 4</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 11pt;
+      color: #1a1a2e;
+      line-height: 1.5;
+      padding: 20mm 18mm;
+    }
+
+    @media print {
+      body {
+        padding: 15mm;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+
+      .no-break {
+        page-break-inside: avoid;
+      }
+    }
+
+    h1 {
+      font-size: 20pt;
+      color: #0f3460;
+      text-align: center;
+      margin-bottom: 4px;
+      border-bottom: 3px solid #0f3460;
+      padding-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 10pt;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 15pt;
+      color: #e94560;
+      margin: 18px 0 6px;
+      padding: 6px 10px;
+      background: #fef0f2;
+      border-left: 4px solid #e94560;
+    }
+
+    h3 {
+      font-size: 12pt;
+      color: #0f3460;
+      margin: 12px 0 6px;
+    }
+
+    h4 {
+      font-size: 11pt;
+      color: #16213e;
+      margin: 8px 0 4px;
+    }
+
+    p {
+      margin: 4px 0;
+    }
+
+    .info-box {
+      background: #e8f4fd;
+      border: 1px solid #b3d9f2;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    .formula-box {
+      background: #f5f0ff;
+      border: 1px solid #d4c5f9;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 8px 0;
+      font-family: 'Courier New', monospace;
+    }
+
+    .formula {
+      font-weight: bold;
+      font-size: 11pt;
+      margin: 4px 0;
+    }
+
+    .formula-desc {
+      font-size: 9pt;
+      color: #555;
+      margin-left: 10px;
+    }
+
+    .step-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 6px 0;
+      padding: 8px;
+      background: #f8f9fa;
+      border-radius: 6px;
+      border-left: 3px solid #0f3460;
+    }
+
+    .step-num {
+      background: #0f3460;
+      color: white;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 10pt;
+      flex-shrink: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 10pt;
+    }
+
+    th {
+      background: #0f3460;
+      color: white;
+      padding: 6px 8px;
+      text-align: left;
+      font-size: 9pt;
+    }
+
+    td {
+      border: 1px solid #ccc;
+      padding: 6px 8px;
+    }
+
+    .write-line {
+      border-bottom: 1px solid #999;
+      min-height: 22px;
+      display: block;
+      margin: 3px 0;
+    }
+
+    .write-area {
+      border: 1px solid #999;
+      min-height: 60px;
+      border-radius: 4px;
+      margin: 6px 0;
+      padding: 4px;
+    }
+
+    .write-area-lg {
+      min-height: 100px;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      font-size: 9pt;
+      border: 1px solid #ccc;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    .header-bar div {
+      flex: 1;
+    }
+
+    .icon {
+      margin-right: 4px;
+    }
+
+    .objectives {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    .warning {
+      background: #fce4ec;
+      border: 1px solid #ef9a9a;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 8px 0;
+      font-size: 9pt;
+    }
+
+    ul {
+      margin: 4px 0 4px 20px;
+    }
+
+    li {
+      margin: 2px 0;
+    }
+
+    .footer-print {
+      text-align: center;
+      font-size: 8pt;
+      color: #999;
+      margin-top: 20px;
+      border-top: 1px solid #eee;
+      padding-top: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Solucionario Docente — Secuencias Didácticas 1 a 4</h1>
+  <p class="subtitle">Respuestas orientadoras y criterios de valoración<br>
+    Grado 6º · Institución Educativa Gaitana Fxiw · Ciencias Naturales</p>
+  <div class="warning">
+    <strong>Uso exclusivo del docente.</strong> Las respuestas son orientadoras: se valoran la argumentación, el
+    uso de datos del simulador y la coherencia con el pensamiento sistémico, no solo la respuesta literal.
+  </div>
+
+  <h2>Secuencia Didáctica 1 — Introducción al Pensamiento Sistémico</h2>
+  <h3>Sistemas de la vida diaria</h3>
+  <ul>
+    <li><strong>Sistema solar:</strong> Sol, planetas, satélites; relaciones de gravedad y órbita; propósito:
+      mantener el orden del sistema.</li>
+    <li><strong>Red eléctrica:</strong> generadores, cables, transformadores, usuarios; relaciones de flujo de
+      energía; propósito: suministrar electricidad.</li>
+    <li><strong>Transporte urbano:</strong> vehículos, vías, semáforos, pasajeros; relaciones de tráfico y
+      regulación; propósito: movilizar personas.</li>
+    <li><strong>Agrosistema:</strong> suelo, agua, plantas, animales, plagas, personas; relaciones de nutrición,
+      competencia y cuidado; propósito: producir alimentos de forma sostenible.</li>
+  </ul>
+  <h3>Lluvia de ideas</h3>
+  <ul>
+    <li>Sin agua se afectan suelo, plantas, microorganismos y, finalmente, la producción y las personas.</li>
+    <li>La planta sola muestra un organismo; la huerta muestra interacciones, retroalimentación y propiedades
+      emergentes.</li>
+    <li>Ejemplo válido: “Si aumento la sombra, entonces baja la temperatura del suelo y disminuye la evaporación”.</li>
+  </ul>
+  <h3>Criterio de la síntesis</h3>
+  <p>Se espera que el estudiante mencione: varias partes relacionadas, efectos en cadena, prevenir consecuencias
+    antes de que ocurran y tomar decisiones considerando todo el sistema.</p>
+
+  <div class="page-break"></div>
+  <h2>Secuencia Didáctica 2 — Componentes y causa-efecto</h2>
+  <h3>Clasificación de componentes</h3>
+  <table>
+    <thead><tr><th>Componente</th><th>Tipo</th><th>Función</th></tr></thead>
+    <tbody>
+      <tr><td>Planta de cultivo</td><td>Biótico</td><td>Produce biomasa y alimento mediante fotosíntesis.</td></tr>
+      <tr><td>Suelo</td><td>Abiótico</td><td>Sostiene la planta y aporta agua y minerales.</td></tr>
+      <tr><td>Agua</td><td>Abiótico</td><td>Transporta nutrientes y regula la temperatura.</td></tr>
+      <tr><td>Temperatura</td><td>Abiótico</td><td>Regula procesos metabólicos y crecimiento.</td></tr>
+      <tr><td>Plagas</td><td>Biótico</td><td>Consumen tejido vegetal y reducen la producción.</td></tr>
+      <tr><td>Nutrientes N-P-K</td><td>Abiótico</td><td>Aportan elementos esenciales para el crecimiento.</td></tr>
+      <tr><td>Microorganismos</td><td>Biótico</td><td>Descomponen materia orgánica y reciclan nutrientes.</td></tr>
+    </tbody>
+  </table>
+  <h3>Resultados esperados del simulador</h3>
+  <ul>
+    <li>Temperaturas extremas (cerca de 5 °C o 40 °C) reducen la salud y el rendimiento por estrés térmico.</li>
+    <li>Con agua muy baja, el factor limitante es el agua: subir nutrientes o bajar plagas no mejora el cultivo.</li>
+    <li>El rendimiento crece con los nutrientes hasta un punto y luego se estabiliza (rendimientos decrecientes).</li>
+    <li>Con plagas altas, el daño reduce la biomasa y la salud aunque los demás factores sean óptimos.</li>
+  </ul>
+  <h3>Ley del mínimo de Liebig</h3>
+  <p>El crecimiento está limitado por el recurso más escaso. Aumentar los recursos que ya son suficientes no
+    compensa la falta del factor limitante.</p>
+  <h3>Causa y efecto</h3>
+  <ul>
+    <li>T &gt; 35 °C → estrés térmico, menor fotosíntesis y rendimiento.</li>
+    <li>Agua al 10 % → estrés hídrico y pérdida de biomasa.</li>
+    <li>Plagas al 80 % → daño foliar, menor salud y producción.</li>
+    <li>Falta de un nutriente → el nutriente ausente se convierte en factor limitante.</li>
+  </ul>
+
+  <div class="page-break"></div>
+  <h2>Secuencia Didáctica 3 — Escalas, proporciones y cantidades</h2>
+  <h3>Fórmula y ejemplo resuelto</h3>
+  <div class="formula-box">
+    <p class="formula">V = (ETc × Área) ÷ Eficiencia</p>
+    <p class="formula-desc">Papa: ETc = 500 m³/ha. Goteo: 90 %.</p>
+  </div>
+  <ul>
+    <li>1 m² = 0,0001 ha → (500 × 0,0001) ÷ 0,90 ≈ 0,056 m³ ≈ <strong>56 litros</strong>.</li>
+    <li>100 m² = 0,01 ha → ≈ 5,56 m³ ≈ <strong>5 560 litros</strong>.</li>
+    <li>1 ha = 10 000 m² → ≈ 556 m³.</li>
+    <li>Con gravedad (50 %): 1 000 m³ por hectárea. Ahorro con goteo ≈ <strong>444 m³</strong>.</li>
+  </ul>
+  <h3>Rendimiento y economía</h3>
+  <ul>
+    <li>El agua requerida es proporcional al área, pero se corrige por la eficiencia del riego.</li>
+    <li>La ganancia no se duplica necesariamente al duplicar el área: intervienen costos fijos, fertilización,
+      eficiencia y rendimientos decrecientes.</li>
+    <li>El goteo usa menos agua por unidad de producción; la gravedad puede ser más barata de instalar pero
+      desperdicia más agua.</li>
+    <li>La fertilización sigue una curva: al inicio el rendimiento sube rápido y luego se estabiliza.</li>
+  </ul>
+  <h3>Criterio de la conclusión</h3>
+  <p>Debe comparar cantidades absolutas y relativas (m³, litros, kg/m³, % de margen) y explicar que una misma
+    decisión cambia de efecto según la escala.</p>
+
+  <div class="page-break"></div>
+  <h2>Secuencia Didáctica 4 — Estabilidad y cambio</h2>
+  <h3>Correspondencia crisis-intervención</h3>
+  <table>
+    <thead><tr><th>Escenario</th><th>Intervención óptima</th><th>Explicación</th></tr></thead>
+    <tbody>
+      <tr><td>Sequía</td><td>Riego de emergencia</td><td>Repone el agua que el sistema perdió.</td></tr>
+      <tr><td>Plaga</td><td>Biocontrol</td><td>Reduce la población de plagas sin dañar el cultivo.</td></tr>
+      <tr><td>Inundación</td><td>Drenaje</td><td>Evita el exceso de agua y la asfixia de raíces.</td></tr>
+      <tr><td>Helada</td><td>Protección térmica</td><td>Conserva el calor y evita la congelación del tejido.</td></tr>
+    </tbody>
+  </table>
+  <h3>Interpretación del panel</h3>
+  <ul>
+    <li>Una intervención que no corresponde al escenario tiene eficacia cercana a cero.</li>
+    <li>A mayor severidad, el daño acumulado crece más rápido y la recuperación exige más intensidad.</li>
+    <li>El punto de inflexión aparece cuando la salud cae por debajo del umbral crítico (≈15 %): el sistema
+      pierde capacidad de recuperarse por sí mismo.</li>
+    <li>Más intensidad no siempre es mejor: puede aumentar el costo sin mejorar la recuperación.</li>
+  </ul>
+  <h3>Criterio de la reflexión</h3>
+  <p>Se valora que el estudiante anticipe el riesgo, priorice la intervención adecuada, reconozca el umbral y
+    justifique sus decisiones con datos del simulador.</p>
+
+  <div class="page-break"></div>
+  <h2>Rúbrica general (1 a 5)</h2>
+  <table>
+    <thead><tr><th>Criterio</th><th>5</th><th>3</th><th>1</th></tr></thead>
+    <tbody>
+      <tr><td>Identificación de componentes</td><td>Clasifica y explica todos</td><td>Clasifica la mayoría</td><td>Confunde biótico y abiótico</td></tr>
+      <tr><td>Relaciones causa-efecto</td><td>Explica cadenas y retroalimentación</td><td>Describe efectos directos</td><td>No relaciona variables</td></tr>
+      <tr><td>Uso de datos</td><td>Interpreta y compara datos del simulador</td><td>Registra datos sin analizarlos</td><td>No registra datos</td></tr>
+      <tr><td>Argumentación</td><td>Justifica con evidencia y vocabulario científico</td><td>Justifica parcialmente</td><td>Opina sin justificar</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer-print">SOLUCIONARIO — USO EXCLUSIVO DEL DOCENTE | Plataforma Agrosistemas</div>
+</body>
+
+</html>

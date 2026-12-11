@@ -62,9 +62,9 @@
 }
 
 .hero-title {
-  font-size: 2.4rem;
+  font-size: 2rem;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.2;
   margin: 0 0 16px;
   color: #fff;
 }
@@ -220,7 +220,7 @@
 
 @media (max-width: 768px) {
   .hero-title {
-    font-size: 1.6rem;
+    font-size: 1.3rem;
   }
 
   .hero-subtitle {

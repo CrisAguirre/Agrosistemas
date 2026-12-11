@@ -23,6 +23,7 @@
         <thead>
           <tr>
             <th>Nombre</th>
+            <th>Usuario</th>
             <th>Email</th>
             <th>Rol</th>
             <th>Último Ingreso</th>
@@ -31,6 +32,7 @@
         <tbody>
           <tr *ngFor="let user of users">
             <td>{{ user.name }}</td>
+            <td>{{ user.username || user.email }}</td>
             <td>{{ user.email }}</td>
             <td>
               <span class="role-badge" [ngClass]="user.role">
@@ -42,7 +44,7 @@
             </td>
           </tr>
           <tr *ngIf="users.length === 0">
-            <td colspan="4" class="text-center">No se encontraron usuarios.</td>
+            <td colspan="5" class="text-center">No se encontraron usuarios.</td>
           </tr>
         </tbody>
       </table>

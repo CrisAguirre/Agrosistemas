@@ -32,7 +32,7 @@ export class InfoPanelComponent {
     });
 
     const preHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-    <head><meta charset='utf-8'><title>Resumen Laboratorios</title>
+    <head><meta charset='utf-8'><title>Propuesta Pedagógica - Agrosistemas</title>
     <xml><w:WordDocument><w:View>Print</w:View><w:Zoom>90</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml>
     <style>
       @page {

@@ -8,6 +8,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class SimCardComponent implements OnInit {
   @Input() simNumber: number = 0;
+  @Input() sequenceNumber?: number;
   @Input() title: string = '';
   @Input() description: string = '';
   @Input() icon: string = '';

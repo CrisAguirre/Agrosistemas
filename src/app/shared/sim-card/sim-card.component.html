@@ -6,7 +6,7 @@
    [class.highlight-anim]="isHighlighted"
    [routerLink]="available ? routePath : null">
   <div class="card-glow"></div>
-  <div class="card-number">{{ simNumber }}</div>
+  <div class="card-number">{{ sequenceNumber !== undefined ? sequenceNumber : simNumber }}</div>
   <div class="card-icon">{{ icon }}</div>
   <h3 class="card-title">{{ title }}</h3>
   <p class="card-desc">{{ description }}</p>

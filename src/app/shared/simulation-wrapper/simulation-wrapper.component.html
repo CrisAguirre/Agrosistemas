@@ -5,8 +5,9 @@
       <span class="back-arrow">←</span> Laboratorio
     </button>
     <div class="sim-title-block">
-      <span class="sim-badge">Simulación {{ simNumber }}</span>
+      <span class="sim-badge">Secuencia Didáctica {{ simNumber + 1 }} · Simulación {{ simNumber }}</span>
       <h1 class="sim-title">{{ simTitle }}</h1>
+      <p class="sim-sequence" *ngIf="sequenceTitle">{{ sequenceTitle }}</p>
       <p class="sim-lineamientos">{{ lineamientos }}</p>
     </div>
   </div>

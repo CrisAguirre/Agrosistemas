@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
     }
 
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required]],
       password: ['', [Validators.required]]
     });
   }
@@ -64,7 +64,7 @@ export class LoginComponent implements OnInit {
   loginAsAdmin(): void {
     this.loadingAdmin = true;
     this.errorMessage = '';
-    this.authService.login({ email: 'krontroth@gmail.com', password: '987987987' }).subscribe({
+    this.authService.login({ email: 'admin', password: 'Admin123' }).subscribe({
       next: () => {
         this.startPreloadingPhase();
       },

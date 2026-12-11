@@ -5,7 +5,7 @@
 Este proyecto **no** mantiene una copia propia de la especificación.
 Consulta y edita únicamente el archivo raíz:
 
-`C:\Users\USUARIO\Desktop\Agrocultivos\Agrocultivos\agents.md`
+`C:\Users\USUARIO\Desktop\Agrocultivos\agents.md`
 
 Cualquier cambio de alcance, arquitectura, credenciales o estructura didáctica
 debe registrarse en ese archivo para evitar divergencias entre subproyectos.

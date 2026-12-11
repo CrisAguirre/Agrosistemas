@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ProgressService } from '../../services/progress.service';
+import { AuthService } from '../../services/auth.service';
 
 interface Session {
   number: number;
@@ -22,8 +23,8 @@ export class DashboardComponent implements OnInit {
   sessions: Session[] = [
     {
       number: 1,
-      title: 'Momento de Inicio: Introducción Sistémica',
-      subtitle: 'Justificación pedagógica y pensamiento sistémico',
+      title: 'Introducción al concepto de Pensamiento Sistémico',
+      subtitle: 'Justificación pedagógica, lluvia de ideas y síntesis inicial',
       duration: '45 min',
       simulations: 'Video + Lluvia de Ideas + Apropiación',
       lineamientos: 'Pensamiento Sistémico',
@@ -33,7 +34,7 @@ export class DashboardComponent implements OnInit {
     },
     {
       number: 2,
-      title: 'Actividad 1: Análisis del Sistema',
+      title: 'Identificar los componentes y establecer mecanismos de causa y efecto del sistema',
       subtitle: 'Interacciones bióticas y abióticas en el cultivo',
       duration: '90 min',
       simulations: 'Sim 1 (Factores del Cultivo)',
@@ -44,7 +45,7 @@ export class DashboardComponent implements OnInit {
     },
     {
       number: 3,
-      title: 'Actividad 2: Síntesis del Sistema',
+      title: 'Representación de escalas, proporciones y cantidades',
       subtitle: 'Escalas productivas, balance hídrico y nutrientes',
       duration: '90 min',
       simulations: 'Sim 2 (Escalas Productivas)',
@@ -55,7 +56,7 @@ export class DashboardComponent implements OnInit {
     },
     {
       number: 4,
-      title: 'Actividad 3: Implementación y Resiliencia',
+      title: 'Estabilidad y cambio en el agrosistema',
       subtitle: 'Toma de decisiones ante crisis climáticas y plagas',
       duration: '120 min',
       simulations: 'Sim 3 (Resiliencia Agrícola) + Evaluación',
@@ -69,13 +70,22 @@ export class DashboardComponent implements OnInit {
   completedCount = 0;
   totalSessions = 4;
 
-  constructor(private progressService: ProgressService) {}
+  constructor(
+    private progressService: ProgressService,
+    private authService: AuthService
+  ) {}
 
   ngOnInit(): void {
+    if (this.authService.getRole() === 'administrador') {
+      this.sessions = this.sessions.map(session => ({ ...session, status: 'available' }));
+    }
     this.loadProgress();
   }
 
   loadProgress(): void {
+    // El administrador tiene acceso libre a todas las secuencias didácticas.
+    const isAdmin = this.authService.getRole() === 'administrador';
+
     this.progressService.getProgress().subscribe({
       next: (progress) => {
         const completed = progress.completedSimulations || [];
@@ -85,6 +95,8 @@ export class DashboardComponent implements OnInit {
         this.sessions = this.sessions.map(session => {
           if (completed.includes(session.number)) {
             return { ...session, status: 'completed' };
+          } else if (isAdmin) {
+            return { ...session, status: 'available' };
           } else if (session.number === currentId) {
             return { ...session, status: 'available' };
           } else if (session.number < currentId) {
@@ -96,7 +108,12 @@ export class DashboardComponent implements OnInit {
 
         this.completedCount = this.sessions.filter(s => s.status === 'completed').length;
       },
-      error: (err) => console.error('Error loading progress:', err)
+      error: (err) => {
+        console.error('Error loading progress:', err);
+        if (isAdmin) {
+          this.sessions = this.sessions.map(session => ({ ...session, status: 'available' }));
+        }
+      }
     });
   }
 
